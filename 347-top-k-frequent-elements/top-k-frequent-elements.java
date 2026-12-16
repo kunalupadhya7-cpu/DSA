@@ -14,34 +14,31 @@ class Solution {
         HashMap<Integer, Integer> map = new HashMap<>();
 
         PriorityQueue<Pair> pq = new PriorityQueue<>(
-            (a, b) -> Integer.compare(b.second, a.second)
-        );
+                (a, b) -> {
+                    return a.second - b.second;
+                }); // min heap on frequency of elements 
 
-        ArrayList<Integer> list = new ArrayList<>();
 
         for (int num : nums) {
             map.put(num, map.getOrDefault(num, 0) + 1);
-        }
+        } // O(n)
 
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
 
-            int x = entry.getKey();
-            int y = entry.getValue();
+            pq.offer(new Pair(entry.getKey(), entry.getValue()));
 
-            Pair p = new Pair(x, y);
-            pq.add(p);
-        }
+            if (pq.size() > k) {
+                pq.poll();
+            } 
+
+        }  // O(n log(k) )
+
+        int[] arr = new int[k];
 
         for (int i = 0; i < k; i++) {
-            Pair p = pq.poll();
-            list.add(p.first);
+            arr[i] = pq.poll().first;
         }
 
-        int [] arr = new int [list.size()];
-        for(int i=0;i<list.size();i++){
-            arr[i]=list.get(i);
-        }
-            
-         return arr;
+        return arr;
     }
-}
+} // overall O( n log(k)) << previous sol O( n log(n ))
