@@ -1,3 +1,4 @@
+
 class Solution {
     public String reorganizeString(String s) {
 
@@ -18,7 +19,9 @@ class Solution {
         }
 
         PriorityQueue<Pair> pq = new PriorityQueue<>(
-            (a, b) -> Integer.compare(b.second, a.second)
+            (a, b) -> {
+                return b.second-a.second;
+            }
         );
 
         for (Map.Entry<Character, Integer> entry : map.entrySet()) {
@@ -26,37 +29,38 @@ class Solution {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append('A');
 
+        while (!pq.isEmpty()) {
 
-            while (!pq.isEmpty()) {
+            Pair p = pq.poll();
 
-                Pair p = pq.poll();
+            if (sb.length() == 0 || sb.charAt(sb.length() - 1) != p.first) {
 
-                if (sb.charAt(sb.length() - 1) != p.first) {
-                    sb.append(p.first);
-                    if(p.second-1>0) pq.offer(new Pair(p.first, p.second - 1));
-                    
-                } else {
+                sb.append(p.first);
 
-                   if(!pq.isEmpty()){
-                   
-                   Pair q = pq.poll();
+                if (p.second - 1 > 0) {
+                    pq.offer(new Pair(p.first, p.second - 1));
+                }
+
+            } else {
+
+                if (!pq.isEmpty()) {
+
+                    Pair q = pq.poll();
 
                     sb.append(q.first);
-                    if(q.second-1>0) pq.offer(new Pair(q.first, q.second - 1));
+
+                    if (q.second - 1 > 0) {
+                        pq.offer(new Pair(q.first, q.second - 1));
+                    }
+
                     pq.offer(p);
 
-                   }
-
-                   else{
+                } else {
                     return "";
-                   }
                 }
             }
-        
-
-       sb.deleteCharAt(0);
+        }
 
         return sb.toString();
     }
