@@ -25,9 +25,9 @@ class Solution {
         }
 
         int count = 0;
-        HashSet<Pair> set = new HashSet<>();
+        List<Pair> list = new ArrayList<>();
 
-        while (!pq.isEmpty() && count < k) {
+        while ( count < k   && !pq.isEmpty()  ) {
 
             Pair p = pq.poll();
 
@@ -35,14 +35,14 @@ class Solution {
                 w += p.first;
                 count++;
 
-                for (Pair q : set) {
+                for (Pair q : list) {
                     pq.offer(q);
                 }
 
-                set.clear();
+                list.clear();
             } 
             else {
-                set.add(p);
+                list.add(p);
             }
         }
 
