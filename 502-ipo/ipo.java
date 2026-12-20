@@ -2,48 +2,36 @@ class Solution {
     public int findMaximizedCapital(int k, int w, int[] profits, int[] capital) {
 
         int n = profits.length;
-
-        class Pair {
-            int first;
-            int second;
-
-            Pair(int Profit, int Capital) {
-                first = Profit;
-                second = Capital;
-            }
-        }
-
-        PriorityQueue<Pair> pq = new PriorityQueue<>(
-                (a, b) -> {
-                    if (a.first != b.first)
-                        return Integer.compare(b.first, a.first);
-                    return Integer.compare(a.second, b.second);
-                });
+        int[][] arr = new int[n][2];
 
         for (int i = 0; i < n; i++) {
-            pq.offer(new Pair(profits[i], capital[i]));
+            arr[i][0] = capital[i];
+            arr[i][1] = profits[i];
         }
 
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>(
+            (a, b) -> Integer.compare(arr[b][1], arr[a][1])
+        );
+
+        int idx = 0;
         int count = 0;
-        List<Pair> list = new ArrayList<>();
 
-        while ( count < k   && !pq.isEmpty()  ) {
+        while (count < k) {
 
-            Pair p = pq.poll();
-
-            if (p.second <= w) {
-                w += p.first;
-                count++;
-
-                for (Pair q : list) {
-                    pq.offer(q);
-                }
-
-                list.clear();
-            } 
-            else {
-                list.add(p);
+            while (idx < n && arr[idx][0] <= w) {
+                pq.offer(idx);
+                idx++;
             }
+
+            if (pq.isEmpty()) {
+                break;
+            }
+
+            int index = pq.poll();
+            w += arr[index][1];
+            count++;
         }
 
         return w;
