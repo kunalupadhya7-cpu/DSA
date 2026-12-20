@@ -15,9 +15,11 @@ class Solution {
             (a, b) -> Integer.compare(a.val, b.val)
         );
 
+        // Insert first node of every linked list
         for (int i = 0; i < lists.length; i++) {
-            if (lists[i] != null)
+            if (lists[i] != null) {
                 pq.offer(new Pair(lists[i].val, lists[i]));
+            }
         }
 
         ListNode dummy = new ListNode(0);
@@ -27,13 +29,17 @@ class Solution {
 
             Pair p = pq.poll();
 
-            ListNode newNode = new ListNode(p.val);
+            // Save next node before modifying links
+            ListNode nextNode = p.node.next;
 
-            temp.next = newNode;
+            // Attach existing node
+            temp.next = p.node;
             temp = temp.next;
 
-            if (p.node.next != null)
-                pq.offer(new Pair(p.node.next.val, p.node.next));
+            // Insert next node from the same list
+            if (nextNode != null) {
+                pq.offer(new Pair(nextNode.val, nextNode));
+            }
         }
 
         return dummy.next;
