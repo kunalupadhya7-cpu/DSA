@@ -1,22 +1,25 @@
-
 class Solution {
 
     int ans = 0;
 
+    int[] x = {-1, 1, 0, 0};
+    int[] y = {0, 0, -1, 1};
+
     public int numIslands(char[][] grid) {
 
-        int m = grid.length;
-        int n = grid[0].length;
+        int n = grid.length;
+        int m = grid[0].length;
 
-        boolean[][] visited = new boolean[m][n];
+        boolean[][] vis = new boolean[n][m];
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
+        ans = 0;
 
-                if (grid[i][j] == '1' && !visited[i][j]) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
 
+                if (grid[i][j] == '1' && vis[i][j] == false) {
+                    dfs(i, j, grid, vis);
                     ans++;
-                    f(i, j, grid, visited);
                 }
             }
         }
@@ -24,21 +27,21 @@ class Solution {
         return ans;
     }
 
-    public void f(int i, int j, char[][] grid, boolean[][] visited) {
+    public void dfs(int i, int j, char[][] grid, boolean[][] vis) {
 
-        // Boundary and stopping conditions
-        if (i < 0 || j < 0 ||
-            i >= grid.length || j >= grid[0].length ||
-            grid[i][j] == '0' || visited[i][j]) {
+        if (i < 0 || j < 0 || i >= grid.length || j >= grid[0].length
+                || grid[i][j] == '0' || vis[i][j] == true) {
             return;
         }
 
-        visited[i][j] = true;
+        vis[i][j] = true;
 
-        // Explore all four directions
-        f(i - 1, j, grid, visited); // Up
-        f(i + 1, j, grid, visited); // Down
-        f(i, j - 1, grid, visited); // Left
-        f(i, j + 1, grid, visited); // Right
+        for (int k = 0; k < 4; k++) {
+
+            int row = i + x[k];
+            int col = j + y[k];
+
+            dfs(row, col, grid, vis);
+        }
     }
 }
