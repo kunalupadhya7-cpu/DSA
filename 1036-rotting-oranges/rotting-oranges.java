@@ -43,7 +43,7 @@ class Solution {
 
         int min = 0;
 
-        while (!q.isEmpty()) {
+        while (!q.isEmpty() && fresh>0) {
 
             int levelSize = q.size();
 
@@ -71,7 +71,7 @@ class Solution {
         }
 
         if(fresh>0) return -1;
-        else return min-1;
+        else return min;
 
     }
 }
