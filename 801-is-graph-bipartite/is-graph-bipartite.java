@@ -8,41 +8,49 @@ class Solution {
         int[] arr = new int[n];
         Arrays.fill(arr, 0);
 
-        Queue<Integer> q = new ArrayDeque<>();
-
         for (int i = 0; i < n; i++) {
 
             if (arr[i] == 0) {
-                arr[i] = 1;
-                q.offer(i);
+                if (bfs(i, graph, arr) == false)
+                    return false;
             }
+        }
 
-            while (!q.isEmpty()) {
+        return true;
+    }
 
-                int node = q.poll();
+    public boolean bfs(int idx, int[][] graph, int[] arr) {
 
-                for (int nei : graph[node]) {
+        Queue<Integer> q = new ArrayDeque<>();
 
-                    if (arr[nei] == 0) {
+        arr[idx] = 1;
+        q.offer(idx);
 
-                        if (arr[node] == 1) {
-                            arr[nei] = 2;
-                        }
-                        else {
-                            arr[nei] = 1;
-                        }
+        while (!q.isEmpty()) {
 
-                        q.offer(nei);
+            int node = q.poll();
+
+            for (int nei : graph[node]) {
+
+                if (arr[nei] == 0) {
+
+                    if (arr[node] == 1) {
+                        arr[nei] = 2;
                     }
-
                     else {
-
-                        if (arr[nei] == 1 && arr[node] == 1)
-                            return false;
-
-                        if (arr[nei] == 2 && arr[node] == 2)
-                            return false;
+                        arr[nei] = 1;
                     }
+
+                    q.offer(nei);
+                }
+
+                else {
+
+                    if (arr[nei] == 1 && arr[node] == 1)
+                        return false;
+
+                    if (arr[nei] == 2 && arr[node] == 2)
+                        return false;
                 }
             }
         }
