@@ -1,29 +1,20 @@
 class Solution {
+
     public int secondHighest(String s) {
-
-        int n = s.length();
-        int ans = -1;
-        TreeSet<Integer> set = new TreeSet<>();
-
-        for (int i = 0; i < n; i++) {
-
-            int alphabet = s.charAt(i) - 'a';
-
-            if (0 <= alphabet && alphabet <= 25)
-                continue;
-
-            int digit = s.charAt(i) - '0';
-
-            set.add(digit);
-
+        int first = -1,
+            second = -1;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isDigit(c)) {
+                int num = c - '0';
+                if (num > first) {
+                    second = first;
+                    first = num;
+                } else if (num < first && num > second) {
+                    second = num;
+                }
+            }
         }
-
-        if (set.size() == 0 || set.size()==1)
-            return -1;
-
-        set.pollLast();
-
-        return set.pollLast();
-
+        return second;
     }
 }
